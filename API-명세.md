@@ -8,6 +8,14 @@
 <li><strong>Content-Type</strong>: <code>application/json</code> (기본값)</li>
 <li><strong>문자 인코딩</strong>: UTF-8</li>
 </ul>
+<h2>API 카테고리</h2>
+<ul>
+<li><strong>인증 (AUTH)</strong>: 회원가입, 로그인, 로그아웃</li>
+<li><strong>메시징 (MSG)</strong>: 채팅, 메시지 관리</li>
+<li><strong>채팅방 (ROOM)</strong>: 채팅방 관리</li>
+<li><strong>사용자 (USER)</strong>: 프로필, 친구 관리</li>
+<li><strong>알림 (NOTI)</strong>: 알림 설정</li>
+</ul>
 <hr>
 <h2>인증 (AUTH)</h2>
 <h3>회원가입</h3>
@@ -15,9 +23,9 @@
 </code></pre>
 <p><strong>Request Body:</strong></p>
 <pre><code class="language-json">{
-  "loginId": "string",
-  "password": "string",
-  "nickname": "string"
+  "loginId": "user1234",
+  "password": "mypassword123",
+  "nickname": "홍길동"
 }
 </code></pre>
 
@@ -31,11 +39,11 @@ nickname | string | O | 닉네임 | 2-10자
 <p><strong>Response:</strong></p>
 <pre><code class="language-json">200 OK
 {
-  "userId": "string",
-  "loginId": "string",
-  "nickname": "string",
-  "tag": "string",
-  "token": "string"       // JWT 토큰
+  "userId": "usr_1a2b3c4d",
+  "loginId": "user1234",
+  "nickname": "홍길동",
+  "userTag": "홍길동#1234",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 }
 </code></pre>
 <p><strong>Error:</strong></p>
