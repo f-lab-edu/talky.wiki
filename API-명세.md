@@ -14,7 +14,7 @@
 <pre><code>POST /auth/register
 </code></pre>
 <p><strong>Request Body:</strong></p>
-<pre><code class="language-json">{
+<pre><code class="language-javascript">{
   "loginId": "string",
   "password": "string",
   "nickname": "string"
