@@ -4,7 +4,6 @@
 - **Base URL**: `/api/v1`
 - **인증 방식**: JWT Bearer Token
 - **Content-Type**: `application/json` (기본값)
-- **문자 인코딩**: UTF-8
 
 ## API 카테고리
 - **인증 (AUTH)**: 회원가입, 로그인, 로그아웃
