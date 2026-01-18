@@ -1,4 +1,4 @@
-# REST API 명세
+# API 명세
 
 ## 개요
 
@@ -365,7 +365,7 @@ Authorization: Bearer {token}
 {
   "result": "SUCCESS",
   "data": {
-    "chatId": "chat_1a2b3c4d",
+    "channelId": "chat_1a2b3c4d",
     "type": "direct",  // self(혼자), direct(1:1), group(그룹)
     "channelName": null,
     "participants": [
@@ -409,7 +409,7 @@ Authorization: Bearer {token}
   "data": {
     "content": [
       {
-        "chatId": "chat_1a2b3c4d",
+        "channelId": "chat_1a2b3c4d",
         "type": "direct",
         "channelName": null,
         "participants": [
@@ -434,7 +434,7 @@ Authorization: Bearer {token}
         "unreadCount": 3
       },
       {
-        "chatId": "chat_9z8y7x6w",
+        "channelId": "chat_9z8y7x6w",
         "type": "self",
         "channelName": null,
         "participants": [
@@ -454,7 +454,7 @@ Authorization: Bearer {token}
         "unreadCount": 0
       },
       {
-        "chatId": "chat_8w7v6u5t",
+        "channelId": "chat_8w7v6u5t",
         "type": "group",
         "channelName": "컴퓨터공학부 그룹채팅",
         "participants": [
@@ -497,7 +497,7 @@ Authorization: Bearer {token}
 ---
 
 ```
-GET /chats/{chatId}/messages
+GET /chats/{channelId}/messages
 Authorization: Bearer {token}
 ```
 
@@ -505,7 +505,7 @@ Authorization: Bearer {token}
 
 | 파라미터 | 타입   | 필수 | 설명      |
 | -------- | ------ | ---- | --------- |
-| chatId   | string | O    | 채팅방 ID |
+| channelId   | string | O    | 채팅방 ID |
 
 **Query Parameters:**
 
@@ -521,7 +521,7 @@ Authorization: Bearer {token}
     "content": [
       {
         "messageId": "msg_3b4c5d6e",
-        "chatId": "chat_1a2b3c4d",
+        "channelId": "chat_1a2b3c4d",
         "senderId": "usr_1a2b3c4d",
         "senderNickname": "홍길동",
         "content": "네, 좋은 하루 되세요!",
@@ -529,7 +529,7 @@ Authorization: Bearer {token}
       },
       {
         "messageId": "msg_1a2b3c4d",
-        "chatId": "chat_1a2b3c4d",
+        "channelId": "chat_1a2b3c4d",
         "senderId": "usr_5e6f7g8h",
         "senderNickname": "김철수",
         "content": "안녕하세요!",
@@ -537,7 +537,7 @@ Authorization: Bearer {token}
       },
       {
         "messageId": "msg_9z8y7x6w",
-        "chatId": "chat_1a2b3c4d",
+        "channelId": "chat_1a2b3c4d",
         "senderId": "usr_5e6f7g8h",
         "senderNickname": "김철수",
         "content": "오늘 날씨가 정말 좋네요",
