@@ -30,7 +30,8 @@
   "data": null,
   "error": {
     "code": "ERROR_CODE",
-    "message": "에러 메시지"
+    "message": "에러 메시지",
+    "data" : "에러 데이터 정보, nullable"
   }
 }
 ```
@@ -82,9 +83,9 @@ GET /auth/check-login-id
 
 **Query Parameters:**
 
-| 파라미터 | 타입   | 필수 | 설명          | 제약사항            |
-| -------- | ------ | ---- | ------------- | ------------------- |
-| loginId  | string | O    | 로그인 아이디 | 4-20자, 영문+숫자만 |
+| 파라미터    | 타입     | 필수  | 설명      | 제약사항          |
+| ------- | ------ | --- | ------- | ------------- |
+| loginId | string | O   | 로그인 아이디 | 4-20자, 영문+숫자만 |
 
 **Response:**
 
@@ -96,20 +97,6 @@ GET /auth/check-login-id
     "available": true
   },
   "error": null
-}
-```
-
-**Error:**
-
-```json
-400 Bad Request
-{
-  "result": "ERROR",
-  "data": null,
-  "error": {
-    "code": "INVALID_INPUT",
-    "message": "로그인 아이디 형식이 올바르지 않습니다"
-  }
 }
 ```
 
@@ -131,11 +118,11 @@ POST /auth/register
 }
 ```
 
-| 필드     | 타입   | 필수 | 설명          | 제약사항            |
-| -------- | ------ | ---- | ------------- | ------------------- |
-| loginId  | string | O    | 로그인 아이디 | 4-20자, 영문+숫자만 |
-| password | string | O    | 비밀번호      | 8-20자              |
-| nickname | string | O    | 닉네임        | 2-10자              |
+| 필드       | 타입     | 필수  | 설명      | 제약사항          |
+| -------- | ------ | --- | ------- | ------------- |
+| loginId  | string | O   | 로그인 아이디 | 4-20자, 영문+숫자만 |
+| password | string | O   | 비밀번호    | 8-20자         |
+| nickname | string | O   | 닉네임     | 2-10자         |
 
 **Response:**
 
@@ -144,26 +131,11 @@ POST /auth/register
 {
   "result": "SUCCESS",
   "data": {
-    "userId": "usr_1a2b3c4d",
     "loginId": "user1234",
     "nickname": "홍길동",
     "userTag": "홍길동#1234"
   },
   "error": null
-}
-```
-
-**Error:**
-
-```json
-400 Bad Request
-{
-  "result": "ERROR",
-  "data": null,
-  "error": {
-    "code": "DUPLICATED_RESOURCE",
-    "message": "이미 사용 중인 로그인 아이디입니다"
-  }
 }
 ```
 
@@ -196,7 +168,6 @@ POST /auth/login
 {
   "result": "SUCCESS",
   "data": {
-    "userId": "usr_1a2b3c4d",
     "loginId": "user1234",
     "nickname": "홍길동",
     "userTag": "홍길동#1234",
@@ -215,7 +186,7 @@ POST /auth/login
   "data": null,
   "error": {
     "code": "UNAUTHORIZED",
-    "message": "로그인 아이디 또는 비밀번호가 올바르지 않습니다"
+    "message": "사용자 인증 정보가 올바르지 않습니다"
   }
 }
 ```
@@ -237,9 +208,7 @@ Authorization: Bearer {token}
 200 OK
 {
   "result": "SUCCESS",
-  "data": {
-    "message": "로그아웃되었습니다"
-  },
+  "data": null,
   "error": null
 }
 ```
@@ -248,7 +217,7 @@ Authorization: Bearer {token}
 
 ## 사용자 (USER)
 
-### 내 프로필 조회
+### 내 정보 조회
 
 ---
 
@@ -266,11 +235,9 @@ Authorization: Bearer {token}
 {
   "result": "SUCCESS",
   "data": {
-    "userId": "usr_1a2b3c4d",
     "loginId": "user1234",
     "nickname": "홍길동",
-    "userTag": "홍길동#1234",
-    "profileMessage": "안녕하세요!"
+    "userTag": "홍길동#1234"
   },
   "error": null
 }
@@ -281,15 +248,15 @@ Authorization: Bearer {token}
 ---
 
 ```
-GET /users/{userId}
+GET /users/{userTag}
 Authorization: Bearer {token}
 ```
 
 **Path Parameters:**
 
-| 파라미터 | 타입   | 필수 | 설명             |
-| -------- | ------ | ---- | ---------------- |
-| userId   | string | O    | 조회할 사용자 ID |
+| 파라미터 | 타입   | 필수 | 설명               |
+| -------- | ------ | ---- | ------------------ |
+| userTag  | string | O    | 조회할 사용자 태그 |
 
 **Response:**
 
@@ -298,7 +265,6 @@ Authorization: Bearer {token}
 {
   "result": "SUCCESS",
   "data": {
-    "userId": "usr_5e6f7g8h",
     "nickname": "김철수",
     "userTag": "김철수#5678",
     "profileMessage": "코딩 중..."
@@ -335,10 +301,10 @@ Authorization: Bearer {token}
 ```
 
 > **채팅방 타입:**
->
-> - self: 혼자만의 채팅방 (participantIds 0명)
-> - direct: 1:1 채팅 (participantIds 1명)
-> - group: 그룹 채팅 (participantIds 2명 이상)
+>  
+> - self: 혼자만의 채팅방 (요청body participantIds 0명. 본인은 인증정보로 확인)
+> - direct: 1:1 채팅 (요청body participantIds 1명)
+> - group: 그룹 채팅 (요청body participantIds 2명 이상)
 >
 > **중복 정책:**
 >
@@ -349,14 +315,14 @@ Authorization: Bearer {token}
 
 ```json
 {
-  "participantIds": ["usr_5e6f7g8h"]
+  "participantTags": ["김철수#5678"]
 }
 ```
 
-| 필드           | 타입   | 필수 | 설명                                | 제약사항                                                    |
-| -------------- | ------ | ---- | ----------------------------------- | ----------------------------------------------------------- |
-| participantIds | array  | O    | 참여자의 사용자 ID 배열 (본인 제외) | 빈 배열 가능 (self 채팅)                                    |
-| channelName    | string | X    | 채팅방 이름                         | group 채팅만 사용 가능, 미입력 시 참여자 이름으로 자동 생성 |
+| 필드              | 타입     | 필수  | 설명                     | 제약사항                                  |
+| --------------- | ------ | --- | ---------------------- | ------------------------------------- |
+| participantTags | array  | O   | 참여자의 사용자 태그 배열 (본인 제외) | 빈 배열 가능 (self 채팅)                     |
+| channelName     | string | X   | 채팅방 이름                 | group 채팅만 사용 가능, 미입력 시 참여자 이름으로 자동 생성 |
 
 **Response:**
 
@@ -367,15 +333,13 @@ Authorization: Bearer {token}
   "data": {
     "channelId": "chat_1a2b3c4d",
     "type": "direct",  // self(혼자), direct(1:1), group(그룹)
-    "channelName": null,
+    "channelName": "홍길동, 김철수",
     "participants": [
       {
-        "userId": "usr_1a2b3c4d",
         "nickname": "홍길동",
         "userTag": "홍길동#1234"
       },
       {
-        "userId": "usr_5e6f7g8h",
         "nickname": "김철수",
         "userTag": "김철수#5678"
       }
@@ -411,22 +375,10 @@ Authorization: Bearer {token}
       {
         "channelId": "chat_1a2b3c4d",
         "type": "direct",
-        "channelName": null,
-        "participants": [
-          {
-            "userId": "usr_1a2b3c4d",
-            "nickname": "홍길동",
-            "userTag": "홍길동#1234"
-          },
-          {
-            "userId": "usr_5e6f7g8h",
-            "nickname": "김철수",
-            "userTag": "김철수#5678"
-          }
-        ],
+        "channelName": "홍길동, 김철수",
         "lastMessage": {
           "messageId": "msg_1a2b3c4d",
-          "senderId": "usr_5e6f7g8h",
+          "senderTag": "김철수#5678",
           "senderNickname": "김철수",
           "content": "안녕하세요!",
           "timestamp": "2026-01-17T10:30:00Z"
@@ -436,17 +388,10 @@ Authorization: Bearer {token}
       {
         "channelId": "chat_9z8y7x6w",
         "type": "self",
-        "channelName": null,
-        "participants": [
-          {
-            "userId": "usr_1a2b3c4d",
-            "nickname": "홍길동",
-            "userTag": "홍길동#1234"
-          }
-        ],
+        "channelName": "홍길동",
         "lastMessage": {
           "messageId": "msg_5f4e3d2c",
-          "senderId": "usr_1a2b3c4d",
+          "senderTag": "홍길동#1234",
           "senderNickname": "홍길동",
           "content": "내일 할 일 정리",
           "timestamp": "2026-01-17T09:15:00Z"
@@ -457,26 +402,9 @@ Authorization: Bearer {token}
         "channelId": "chat_8w7v6u5t",
         "type": "group",
         "channelName": "컴퓨터공학부 그룹채팅",
-        "participants": [
-          {
-            "userId": "usr_1a2b3c4d",
-            "nickname": "홍길동",
-            "userTag": "홍길동#1234"
-          },
-          {
-            "userId": "usr_5e6f7g8h",
-            "nickname": "김철수",
-            "userTag": "김철수#5678"
-          },
-          {
-            "userId": "usr_3c4d5e6f",
-            "nickname": "박영희",
-            "userTag": "박영희#9012"
-          }
-        ],
         "lastMessage": {
           "messageId": "msg_7g8h9i0j",
-          "senderId": "usr_3c4d5e6f",
+          "senderTag": "박영희#9012",
           "senderNickname": "박영희",
           "content": "과제 언제까지인가요?",
           "timestamp": "2026-01-17T08:45:00Z"
@@ -489,8 +417,6 @@ Authorization: Bearer {token}
   "error": null
 }
 ```
-
-> **참고**: `participants` 배열에는 본인(요청자)을 포함한 모든 참여자가 포함됩니다.
 
 ### 메시지 히스토리 조회
 
@@ -522,7 +448,7 @@ Authorization: Bearer {token}
       {
         "messageId": "msg_3b4c5d6e",
         "channelId": "chat_1a2b3c4d",
-        "senderId": "usr_1a2b3c4d",
+        "senderTag": "홍길동#1234",
         "senderNickname": "홍길동",
         "content": "네, 좋은 하루 되세요!",
         "timestamp": "2026-01-17T10:35:00Z"
@@ -530,7 +456,7 @@ Authorization: Bearer {token}
       {
         "messageId": "msg_1a2b3c4d",
         "channelId": "chat_1a2b3c4d",
-        "senderId": "usr_5e6f7g8h",
+        "senderTag": "김철수#5678",
         "senderNickname": "김철수",
         "content": "안녕하세요!",
         "timestamp": "2026-01-17T10:30:00Z"
@@ -538,7 +464,7 @@ Authorization: Bearer {token}
       {
         "messageId": "msg_9z8y7x6w",
         "channelId": "chat_1a2b3c4d",
-        "senderId": "usr_5e6f7g8h",
+        "senderTag": "김철수#5678",
         "senderNickname": "김철수",
         "content": "오늘 날씨가 정말 좋네요",
         "timestamp": "2026-01-17T10:25:00Z"
