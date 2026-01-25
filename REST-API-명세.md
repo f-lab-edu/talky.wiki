@@ -36,6 +36,18 @@
 }
 ```
 
+## 공통 에러 코드
+
+모든 API에서 공통으로 발생할 수 있는 에러입니다. 
+각 API 문서에는 해당 API 고유의 에러만 명시합니다.
+
+| 코드                 | 상태코드 | 설명                                 |
+| ------------------ | ---- | ---------------------------------- |
+| DEFAULT_ERROR      | 500  | 알 수 없는 오류가 발생했습니다. 잠시 후 다시 시도해주세요. |
+| INVALID_INPUT      | 400  | 입력 형식이 올바르지 않습니다                   |
+| UNAUTHORIZED       | 401  | 인증에 실패했습니다                         |
+| RESOURCE_NOT_FOUND | 404  | 요청한 리소스를 찾을 수 없습니다                 |
+
 ## 페이지네이션
 
 목록 조회 API에서는 다음 공통 파라미터를 사용합니다.
@@ -177,20 +189,6 @@ POST /auth/login
 }
 ```
 
-**Error:**
-
-```json
-401 Unauthorized
-{
-  "result": "ERROR",
-  "data": null,
-  "error": {
-    "code": "UNAUTHORIZED",
-    "message": "사용자 인증 정보가 올바르지 않습니다"
-  }
-}
-```
-
 ### 로그아웃
 
 ---
@@ -270,20 +268,6 @@ Authorization: Bearer {token}
     "profileMessage": "코딩 중..."
   },
   "error": null
-}
-```
-
-**Error:**
-
-```json
-404 Not Found
-{
-  "result": "ERROR",
-  "data": null,
-  "error": {
-    "code": "RESOURCE_NOT_FOUND",
-    "message": "존재하지 않는 사용자입니다"
-  }
 }
 ```
 
@@ -473,19 +457,5 @@ Authorization: Bearer {token}
     "hasNext": true
   },
   "error": null
-}
-```
-
-**Error:**
-
-```json
-404 Not Found
-{
-  "result": "ERROR",
-  "data": null,
-  "error": {
-    "code": "RESOURCE_NOT_FOUND",
-    "message": "존재하지 않는 채팅방입니다"
-  }
 }
 ```
